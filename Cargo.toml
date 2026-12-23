@@ -1,0 +1,16 @@
+[package]
+name = "epub_reader"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+gpui-kit = { version = "1.1.0", features = ["gpui-fast"] }
+log = { version = "0.4.35", features = ["max_level_debug"] }
+mime_guess = "2.0.5"
+rayon = "1.12.0"
+rbook = "0.7.13"
+rfd = { version = "0.18.0", features = ["xdg-portal"] }
+smol = "2.0.2"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
