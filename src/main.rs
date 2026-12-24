@@ -30,7 +30,7 @@ fn main() -> anyhow::Result<()> {
         theme::init_themes(cx);
 
         open_window(WindowOptions::default(), cx, |window, cx| {
-            cx.new(|cx| screen::App::new(cx))
+            cx.new(|cx| screen::App::new(window, cx))
         })
         .detach_and_log_err(cx);
     });

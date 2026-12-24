@@ -1,5 +1,5 @@
 use crate::screen::{Library, Screen};
-use gpui_kit::{AppContext, Context, Entity};
+use gpui_kit::{AppContext, Context, Entity, Window};
 
 #[derive(Debug)]
 pub struct App {
@@ -8,9 +8,12 @@ pub struct App {
 }
 
 impl App {
-    pub fn new(cx: &mut Context<Self>) -> Self {
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let library = cx.new(|cx| Library::new(cx));
+        cx.subscribe_in(&library, window, Self::on_book_event)
+            .detach();
         App {
-            library: cx.new(|cx| Library::new(cx)),
+            library,
             screen: Screen::default(),
         }
     }

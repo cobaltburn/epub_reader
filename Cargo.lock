@@ -1445,8 +1445,8 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "gpui-kit",
+ "image",
  "log",
- "mime_guess",
  "rayon",
  "rbook",
  "rfd",
